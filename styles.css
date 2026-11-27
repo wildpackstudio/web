@@ -1868,7 +1868,8 @@
 
   .wild-lab .wl-demo{ padding:32px 0 96px; }
   .wild-lab .wl-demo-header{ margin-bottom:28px; max-width:640px; }
-  .wild-lab .wl-demo-header h2{ font-family:var(--font-display); font-weight:400; font-size:clamp(28px,3.6vw,42px); margin:0 0 14px; color:var(--verde-osc); }
+  .wild-lab .wl-demo-header h2{ font-family:var(--font-display); font-weight:400; font-size:clamp(28px,3.6vw,42px); margin:0 0 14px; color:var(--verde-osc); text-transform:uppercase; }
+  .wild-lab .wl-demo-subtitle{ font-family:var(--font-body); font-weight:500; font-size:clamp(17px,1.9vw,22px); letter-spacing:-0.082em; line-height:1.3; margin:0 0 12px; color:var(--verde-osc); }
   .wild-lab .wl-demo-note{ font-size:14px; color:#7a857a; font-style:italic; margin:0; }
   /* Pestañas de informes: mismo ancho que el tablero, recuadros naranjas */
   .wild-lab .wl-demo-tabs{
