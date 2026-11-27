@@ -26,7 +26,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/images/favicon.png">
 <link rel="preload" href="assets/fonts/impact-wild-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -554,20 +554,71 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
             </div>
 
-            <!-- Conclusiones por informe: completar el contenido de cada <template> (mismo data-view que su pestaña) -->
-            <template data-conclusions="negocio"></template>
+            <!-- Conclusiones por informe (mismo data-view que su pestaña):
+                 data-conclusions      = versión breve, en el panel lateral debajo del botón
+                 data-conclusions-full = versión ampliada, en la ventana central -->
+            <template data-conclusions="negocio">
+              <h4>Diagnóstico General: un Negocio sano pero desaprovechado</h4>
+              <ul>
+                <li><strong>Los meses que más se vende no son los que más se gana:</strong> El volumen es volátil (varía hasta un 60% entre meses), mientras que el margen se mantiene rígido (entre 25% y 30%).</li>
+                <li><strong>Los rubros que más se venden no son los que más rinden:</strong> Los tres rubros con más ventas (Congelados, Frescos y Lácteos) son los tres de menor margen.</li>
+                <li><strong>Existe una ganancia "potencial" sin necesidad de aumentar las unidades vendidas:</strong> Mejorar la eficiencia comercial en los picos de demanda puede liberar un crecimiento directo sobre el resultado.</li>
+              </ul>
+            </template>
+            <template data-conclusions-full="negocio">
+              <h4>Diagnóstico General: un Negocio sano pero desaprovechado</h4>
+              <ul>
+                <li><strong>Los meses que más se vende no son los que más se gana:</strong> El volumen es volátil (varía hasta un 60% entre meses), mientras que el margen se mantiene rígido (entre 25% y 30%).</li>
+                <li><strong>Los rubros que más se venden no son los que más rinden:</strong> Los tres rubros con más ventas (Congelados, Frescos y Lácteos) son los tres de menor margen.</li>
+                <li><strong>Existe una ganancia "potencial" sin necesidad de aumentar las unidades vendidas:</strong> Mejorar la eficiencia comercial en los picos de demanda puede liberar un crecimiento directo sobre el resultado.</li>
+              </ul>
+              <h4>Componentes del Informe</h4>
+              <ul>
+                <li><strong>Indicadores:</strong> Ventas Totales (anual, trimestral o mensual según los filtros) - Ganancia Total (ventas x margen en $) - Margen (de cada $100 vendidos, cuántos $ quedan de Ganancia) - Ticket Promedio (cuánto deja cada compra en promedio).</li>
+                <li><strong>Ventas Totales ($) &amp; Margen (%) por mes:</strong> Las barras muestran el volumen facturado mensual, y la línea muestra el porcentaje de ganancia real que deja esa venta. La brecha entre estas indica la calidad de la facturación: una barra muy alta con una línea baja expone un pico de ventas no rentable.</li>
+                <li><strong>Ventas ($) &amp; Margen (%) por Rubro de Producto:</strong> Identificamos qué categoría de productos tiene más peso en ventas (barras naranjas: orden de mayor a menor), y a su vez vemos cómo se comporta el margen (%) de ese mismo rubro (barras verdes). Vemos acá, que los rubros con menores ventas son los que tienen márgenes más altos (no se están aprovechando).</li>
+                <li><strong>Matriz de Precio vs Rentabilidad:</strong> Comportamiento estratégico de cada Producto (representado en cada burbuja). A la derecha cuesta más (precio unitario) y hacia arriba, nos deja más margen. El tamaño de la burbuja marca las unidades vendidas de cada producto, y como referencia vemos el Precio Unitario Promedio de todos los productos. Así vemos los artículos caros que están rindiendo por debajo del margen esperado.</li>
+                <li><strong>Top 10 Productos de mayor Margen (%) y su Ganancia:</strong> Los 10 productos que más margen dejan por venta, junto a la ganancia en pesos que aporta cada uno, sin importar cuántas unidades vendan. 9 de los 10 pertenecen a Snacks o Limpieza, los dos rubros de mayor margen del informe.</li>
+              </ul>
+              <h4>Dinámica Temporal</h4>
+              <ul>
+                <li><strong>Estacionalidad:</strong> Picos comerciales en Mayo y Diciembre (concentración de volumen pero con márgenes bajos), sugiriendo que el crecimiento se podría dar a costa de promociones, descuentos agresivos o un mix de productos de bajo retorno (es decir, un crecimiento de baja calidad).</li>
+                <li><strong>Margen:</strong> Como las ventas fluctúan mucho más de lo que rinden, la gran palanca de crecimiento está en la eficiencia: capturar solo 1 punto más de margen representa $34mil anuales de ganancia directa.</li>
+              </ul>
+              <h4>Dinámica del Catálogo</h4>
+              <ul>
+                <li><strong>Estructura del Ticket:</strong> El Ticket Promedio (por venta) es aproximadamente 5 veces el Precio Unitario Promedio (por producto). La palanca para incrementar el valor del Ticket no es aumentar los precios unitarios, sino incrementar unidades al carro de compra.</li>
+                <li><strong>Estructura de los Productos:</strong> El catálogo está diversificado en 35 productos. El rubro líder no supera el 18% del total, y el menor rubro marca un 11%: El rubro más grande vende 1,6 veces más que el más chico (es un negocio diversificado, con la ventaja de no depender de uno solo y la desventaja de no tener un motor claro).</li>
+                <li><strong>Motor de Rentabilidad:</strong> Los 10 productos de mayor margen (entre 32% y 36%) aportan en conjunto cerca del 30% de la ganancia total. Sus márgenes son muy parejos pero sus aportes en pesos varían hasta 5 veces: el Chocolate en Barra deja $53 mil y la Yerba Mate $11 mil, con apenas 3 puntos de margen de diferencia.</li>
+                <li><strong>Alto Precio:</strong> Los productos por encima del precio promedio generan el 48% de las ventas, pero en este grupo hay algunos márgenes deficientes. Ajustar precios de lista o renegociar costos de compra.</li>
+              </ul>
+              <h4>Oportunidades</h4>
+              <ul>
+                <li><strong>Margen:</strong> La ganancia pura actualmente depende casi toda del volumen. El margen es la palanca que menos se está usando en este negocio. Si apenas el 5% de las ventas se desplaza desde el resto del catálogo hacia los 10 productos de mayor margen, la ganancia subiría aproximadamente 1,6% sin vender una unidad más. El rubro de productos más chico es el que más margen deja por producto, y no se está aprovechando.</li>
+                <li><strong>Descuento excesivo en picos de demanda:</strong> Hay pérdida de puntos de margen en Mayo y Diciembre sobre el mayor volumen facturado. Si estos dos meses trabajaran con el margen de Septiembre, la ganancia subiría aproximadamente un 3% sin vender una unidad más (analizar qué se puede replicar de Septiembre).</li>
+                <li><strong>Estrategia de Cross-Selling:</strong> Aprovechar los 10 productos de alta rotación y bajo ticket para armar packs o ventas cruzadas que eleven el valor total del carro de compra.</li>
+              </ul>
+            </template>
             <template data-conclusions="mercado"></template>
+            <template data-conclusions-full="mercado"></template>
             <template data-conclusions="digital"></template>
+            <template data-conclusions-full="digital"></template>
 
+            <!-- Vista ampliada: ventana central que cubre el informe -->
             <dialog class="wl-demo-dialog" id="wlDemoInfo" aria-labelledby="wlDemoInfoTitle">
               <div class="wl-demo-dialog-head">
                 <div>
                   <p class="wl-demo-dialog-kicker">Conclusiones</p>
                   <h3 id="wlDemoInfoTitle">Datos de Negocio</h3>
                 </div>
-                <button class="wl-demo-dialog-close" type="button" aria-label="Cerrar conclusiones" data-close>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-                </button>
+                <div class="wl-demo-panel-actions">
+                  <button class="wl-demo-dialog-close" type="button" aria-label="Volver a la vista reducida" title="Reducir" data-shrink>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg>
+                  </button>
+                  <button class="wl-demo-dialog-close" type="button" aria-label="Cerrar conclusiones" title="Cerrar" data-close>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  </button>
+                </div>
               </div>
               <div class="wl-demo-dialog-body" id="wlDemoInfoBody"></div>
             </dialog>
@@ -588,10 +639,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <button class="wl-demo-arrow wl-demo-arrow--next" type="button" aria-label="Informe siguiente" aria-controls="wlDemoFrame">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </button>
-            <button class="wl-demo-info" type="button" id="wlDemoInfoBtn" aria-haspopup="dialog" aria-controls="wlDemoInfo">
-              <span class="wl-demo-info-icon" aria-hidden="true">i</span>
-              Conclusiones
-            </button>
+            <div class="wl-demo-side">
+              <button class="wl-demo-info" type="button" id="wlDemoInfoBtn" aria-expanded="false" aria-controls="wlDemoPanel">
+                <span class="wl-demo-info-icon" aria-hidden="true">i</span>
+                Conclusiones
+              </button>
+              <!-- Vista breve: panel lateral debajo del botón, no tapa el informe -->
+              <aside class="wl-demo-panel" id="wlDemoPanel" aria-labelledby="wlDemoPanelTitle" hidden>
+                <div class="wl-demo-panel-head">
+                  <div>
+                    <p class="wl-demo-dialog-kicker">Conclusiones</p>
+                    <p class="wl-demo-panel-title" id="wlDemoPanelTitle">Datos de Negocio</p>
+                  </div>
+                  <div class="wl-demo-panel-actions">
+                    <button class="wl-demo-panel-btn" type="button" id="wlDemoExpand" aria-label="Ampliar conclusiones" title="Ampliar" aria-haspopup="dialog" aria-controls="wlDemoInfo">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+                    </button>
+                    <button class="wl-demo-panel-btn" type="button" id="wlDemoPanelClose" aria-label="Cerrar conclusiones" title="Cerrar">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="wl-demo-panel-body" id="wlDemoPanelBody"></div>
+              </aside>
+            </div>
           </div>
 
         </div>
@@ -766,7 +837,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
-<script src="main.js?v=11"></script>
+<script src="main.js?v=12"></script>
 
 </body>
 </html>

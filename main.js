@@ -640,35 +640,70 @@
     var single = available().length < 2;
     [prev, next].forEach(function(a){ if(a) a.disabled = single; });
 
-    /* Conclusiones: un solo botón/diálogo; el texto sale del <template data-conclusions>
-       que coincide con el data-view de la pestaña activa. */
+    /* Conclusiones, dos vistas por informe (según el data-view de la pestaña activa):
+       - panel lateral debajo del botón, con <template data-conclusions> (breve, no tapa el informe)
+       - ventana central ampliada, con <template data-conclusions-full> (cubre el informe) */
+    var stage = document.querySelector('.wl-demo-stage');
     var infoBtn = document.getElementById('wlDemoInfoBtn');
+    var panel = document.getElementById('wlDemoPanel');
+    var panelTitle = document.getElementById('wlDemoPanelTitle');
+    var panelBody = document.getElementById('wlDemoPanelBody');
+    var panelClose = document.getElementById('wlDemoPanelClose');
+    var expandBtn = document.getElementById('wlDemoExpand');
     var dialog = document.getElementById('wlDemoInfo');
-    if(!infoBtn || !dialog || typeof dialog.showModal !== 'function') return;
     var dialogTitle = document.getElementById('wlDemoInfoTitle');
     var dialogBody = document.getElementById('wlDemoInfoBody');
+    if(!infoBtn || !panel) return;
 
-    function fillConclusions(){
-      var active = toggle.querySelector('button.is-active') || tabs[0];
-      var view = active.getAttribute('data-view');
-      dialogTitle.textContent = active.textContent.trim();
-      dialogBody.innerHTML = '';
-      var tpl = document.querySelector('template[data-conclusions="' + view + '"]');
+    function activeTab(){ return toggle.querySelector('button.is-active') || tabs[0]; }
+    function fillFrom(attr, target){
+      var view = activeTab().getAttribute('data-view');
+      var tpl = document.querySelector('template[' + attr + '="' + view + '"]');
+      target.innerHTML = '';
       if(tpl && tpl.content.textContent.trim()){
-        dialogBody.appendChild(tpl.content.cloneNode(true));
-      } else {
-        var empty = document.createElement('p');
-        empty.className = 'wl-demo-dialog-empty';
-        empty.textContent = 'Próximamente vas a encontrar acá las conclusiones de este informe.';
-        dialogBody.appendChild(empty);
+        target.appendChild(tpl.content.cloneNode(true));
+        target.scrollTop = 0;
+        return true;
       }
-      dialogBody.scrollTop = 0;
+      var empty = document.createElement('p');
+      empty.className = 'wl-demo-dialog-empty';
+      empty.textContent = 'Próximamente vas a encontrar acá las conclusiones de este informe.';
+      target.appendChild(empty);
+      target.scrollTop = 0;
+      return false;
+    }
+    function hasFull(){
+      var tpl = document.querySelector('template[data-conclusions-full="' + activeTab().getAttribute('data-view') + '"]');
+      return !!(tpl && tpl.content.textContent.trim());
+    }
+    function fillPanel(){
+      panelTitle.textContent = activeTab().textContent.trim();
+      fillFrom('data-conclusions', panelBody);
+      if(expandBtn) expandBtn.hidden = !hasFull() || !dialog || typeof dialog.showModal !== 'function';
+    }
+    function setPanel(open){
+      if(open) fillPanel();
+      panel.hidden = !open;
+      infoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(stage) stage.classList.toggle('is-panel-open', open);
     }
 
-    infoBtn.addEventListener('click', function(){ fillConclusions(); dialog.showModal(); });
+    infoBtn.addEventListener('click', function(){ setPanel(panel.hidden); });
+    if(panelClose) panelClose.addEventListener('click', function(){ setPanel(false); infoBtn.focus(); });
+    /* al cambiar de informe, el panel abierto muestra las conclusiones del nuevo */
+    toggle.addEventListener('click', function(){ if(!panel.hidden) fillPanel(); });
+    [prev, next].forEach(function(a){ if(a) a.addEventListener('click', function(){ if(!panel.hidden) fillPanel(); }); });
+
+    if(!dialog || typeof dialog.showModal !== 'function') return;
+    if(expandBtn) expandBtn.addEventListener('click', function(){
+      dialogTitle.textContent = activeTab().textContent.trim();
+      fillFrom('data-conclusions-full', dialogBody);
+      dialog.showModal();
+    });
     dialog.addEventListener('click', function(e){
-      /* cerrar con la X o clickeando el fondo (fuera del panel) */
-      if(e.target === dialog || e.target.closest('[data-close]')) dialog.close();
+      /* reducir (o clic en el fondo / Esc) vuelve al panel lateral; la X cierra todo */
+      if(e.target === dialog || e.target.closest('[data-shrink]')){ dialog.close(); if(expandBtn) expandBtn.focus(); return; }
+      if(e.target.closest('[data-close]')){ dialog.close(); setPanel(false); infoBtn.focus(); }
     });
   })();
 
