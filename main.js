@@ -650,6 +650,7 @@
     var panelBody = document.getElementById('wlDemoPanelBody');
     var panelClose = document.getElementById('wlDemoPanelClose');
     var expandBtn = document.getElementById('wlDemoExpand');
+    var expandMore = document.getElementById('wlDemoExpandMore');
     var dialog = document.getElementById('wlDemoInfo');
     var dialogTitle = document.getElementById('wlDemoInfoTitle');
     var dialogBody = document.getElementById('wlDemoInfoBody');
@@ -679,7 +680,9 @@
     function fillPanel(){
       panelTitle.textContent = activeTab().textContent.trim();
       fillFrom('data-conclusions', panelBody);
-      if(expandBtn) expandBtn.hidden = !hasFull() || !dialog || typeof dialog.showModal !== 'function';
+      var noFull = !hasFull() || !dialog || typeof dialog.showModal !== 'function';
+      if(expandBtn) expandBtn.hidden = noFull;
+      if(expandMore) expandMore.hidden = noFull;
     }
     function setPanel(open){
       if(open) fillPanel();
@@ -700,6 +703,7 @@
       fillFrom('data-conclusions-full', dialogBody);
       dialog.showModal();
     });
+    if(expandMore && expandBtn) expandMore.addEventListener('click', function(){ expandBtn.click(); });
     dialog.addEventListener('click', function(e){
       /* reducir (o clic en el fondo / Esc) vuelve al panel lateral; la X cierra todo */
       if(e.target === dialog || e.target.closest('[data-shrink]')){ dialog.close(); if(expandBtn) expandBtn.focus(); return; }
