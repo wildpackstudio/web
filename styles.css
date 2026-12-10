@@ -679,11 +679,11 @@
     display:none;
   }
   /* Servicios -> manifiesto: la mitad del espacio que había (aprox. 387px -> 194px en escritorio).
-     El aire debajo del título del manifiesto queda igual que antes. */
+     Debajo del título, hasta "Contactanos", un cuarto menos (aprox. 309px -> 232px). */
   .que-hacemos{ padding-bottom:clamp(40px,6vw,75px); }
   .que-hacemos + .manifiesto{
     min-height:0; justify-content:flex-start;
-    padding-top:clamp(60px,8vw,119px); padding-bottom:clamp(90px,11.7vw,169px);
+    padding-top:clamp(60px,8vw,119px); padding-bottom:clamp(50px,6.35vw,92px);
   }
   .qh-head{
     position:relative;
