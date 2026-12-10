@@ -30,21 +30,25 @@
   });
 
   var links = document.querySelectorAll('.main-nav a');
+  var homeViewEl = document.getElementById('homeView');
   var sections = [];
   links.forEach(function(a){
     var id = a.getAttribute('href');
     var el = id && id.charAt(0) === '#' && id.length > 1 ? document.querySelector(id) : null;
-    if(el && document.getElementById('homeView').contains(el)) sections.push({ link:a, el:el });
+    if(el && homeViewEl && homeViewEl.contains(el)) sections.push({ link:a, el:el });
   });
   var setActive = function(){
-    if(document.getElementById('wild-impact').classList.contains('is-active')){ return; }
-    if(document.getElementById('wild-lab') && document.getElementById('wild-lab').classList.contains('is-active')){ return; }
-    if(document.getElementById('la-manada') && document.getElementById('la-manada').classList.contains('is-active')){ return; }
+    /* solo en la home: en las otras páginas el link activo viene marcado en el HTML */
+    if(!homeViewEl || !sections.length){ return; }
     var pos = window.scrollY + window.innerHeight * 0.35;
     var current = sections[0];
     sections.forEach(function(s){
       if(s.el.offsetTop <= pos) current = s;
     });
+    /* al llegar al final de la página, la última sección (Contacto) queda marcada */
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){
+      current = sections[sections.length - 1];
+    }
     links.forEach(function(a){ a.classList.remove('is-active'); });
     if(current) current.link.classList.add('is-active');
   };
@@ -711,31 +715,9 @@
     });
   })();
 
-  /* ---- Wild Lab: vista independiente (no forma parte del scroll de la home) ---- */
+  /* ---- Cada vista (home, Wild Impact, Wild Analytics, La Manada) es su propia página ---- */
   var wildLabSection = document.getElementById('wild-lab');
   var laManadaSection = document.getElementById('la-manada');
-
-  /* Rutas propias: si ya estamos en /wild-impact o /wild-lab no hace
-     falta (ni conviene) reescribir la URL con el hash de esa misma vista. */
-  function isOwnPath(name){
-    return new RegExp('(^|/)' + name + '(\\.html)?/?$').test(window.location.pathname);
-  }
-
-  function showWildLab(){
-    document.documentElement.style.overflow = '';
-    lmCloseModal();
-    homeView.classList.add('is-hidden');
-    wildImpactSection.classList.remove('is-active');
-    if(laManadaSection){ laManadaSection.classList.remove('is-active'); }
-    wildLabSection.classList.add('is-active');
-    window.scrollTo(0,0);
-    links.forEach(function(a){ a.classList.remove('is-active'); });
-    var wlLink = document.querySelector('.main-nav a[href="/wild-analytics"]');
-    if(wlLink){ wlLink.classList.add('is-active'); }
-    if(!isOwnPath('wild-analytics')){ history.replaceState(null, '', '#wild-lab'); }
-    syncWlVideo();
-    refreshViewLayout();
-  }
 
   /* ---- services accordion ---- */
   var accordion = document.getElementById('servicesAccordion');
@@ -865,33 +847,18 @@
     }
   }
 
-  /* ---- Wild Impact: vista independiente (no forma parte del scroll de la home) ---- */
-  var homeView = document.getElementById('homeView');
+  /* ---- Home: navegación dentro de la página (Home, Qué hacemos, Contacto) ---- */
+  var homeView = homeViewEl;
   var wildImpactSection = document.getElementById('wild-impact');
 
-  function showWildImpact(){
-    document.documentElement.style.overflow = '';
-    lmCloseModal();
-    homeView.classList.add('is-hidden');
-    wildImpactSection.classList.add('is-active');
-    if(typeof wildLabSection !== 'undefined' && wildLabSection){ wildLabSection.classList.remove('is-active'); }
-    if(laManadaSection){ laManadaSection.classList.remove('is-active'); }
-    window.scrollTo(0,0);
-    links.forEach(function(a){ a.classList.remove('is-active'); });
-    var wiLink = document.querySelector('.main-nav a[href="/wild-impact"]');
-    if(wiLink){ wiLink.classList.add('is-active'); }
-    if(!isOwnPath('wild-impact')){ history.replaceState(null, '', '#wild-impact'); }
-    syncWiVideo();
-    refreshViewLayout();
+  /* Links viejos con hash (cuando todo vivía en una sola página) -> su dirección propia */
+  var legacyRoutes = { '#wild-impact':'/wild-impact', '#wild-lab':'/wild-analytics', '#la-manada':'/la-manada' };
+  if(homeView && legacyRoutes[window.location.hash]){
+    window.location.replace(legacyRoutes[window.location.hash]);
+    return;
   }
 
   function showHome(targetId){
-    document.documentElement.style.overflow = '';
-    lmCloseModal();
-    wildImpactSection.classList.remove('is-active');
-    if(typeof wildLabSection !== 'undefined' && wildLabSection){ wildLabSection.classList.remove('is-active'); }
-    if(laManadaSection){ laManadaSection.classList.remove('is-active'); }
-    homeView.classList.remove('is-hidden');
     links.forEach(function(a){ a.classList.remove('is-active'); });
     if(targetId && targetId !== '#home'){
       var target = document.querySelector(targetId);
@@ -900,70 +867,26 @@
         if(targetLink){ targetLink.classList.add('is-active'); }
         requestAnimationFrame(function(){ target.scrollIntoView({ behavior:'auto', block:'start' }); });
       }
+      history.replaceState(null, '', targetId);
     } else {
       var homeLink = document.querySelector('.main-nav a[href="#home"]');
       if(homeLink){ homeLink.classList.add('is-active'); }
       window.scrollTo(0,0);
+      history.replaceState(null, '', window.location.pathname);
     }
-    var onOwnRoute = isOwnPath('wild-impact') || isOwnPath('wild-analytics');
-    var newUrl = targetId && targetId !== '#home' ? targetId : '#home';
-    if(onOwnRoute){ newUrl = '/' + (newUrl === '#home' ? '' : newUrl); }
-    history.replaceState(null, '', newUrl);
-    syncActiveVideo();
-    refreshViewLayout();
   }
 
-  function showLaManada(){
-    if(!laManadaSection) return;
-    homeView.classList.add('is-hidden');
-    wildImpactSection.classList.remove('is-active');
-    if(typeof wildLabSection !== 'undefined' && wildLabSection){ wildLabSection.classList.remove('is-active'); }
-    laManadaSection.classList.add('is-active');
-    window.scrollTo(0,0);
-    links.forEach(function(a){ a.classList.remove('is-active'); });
-    var lmLink = document.querySelector('.main-nav a[href="#la-manada"]');
-    if(lmLink){ lmLink.classList.add('is-active'); }
-    history.replaceState(null, '', '#la-manada');
-    lmOpenModal();
-    lmUpdateHero();
-    lmUpdateScene();
-    refreshViewLayout();
-  }
-
-  document.querySelectorAll('.main-nav a, .brand, .wild-lab a[href="#contacto"], .wild-impact a[href="#contacto"], .la-manada a[href="#contacto"], .manifiesto-cta').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var href = a.getAttribute('href');
-      if(!href || href.charAt(0) !== '#'){ return; }
-      if(href === '#wild-impact'){
-        e.preventDefault();
-        showWildImpact();
-      } else if(href === '#wild-lab'){
-        e.preventDefault();
-        showWildLab();
-      } else if(href === '#la-manada'){
-        e.preventDefault();
-        showLaManada();
-      } else if(homeView.querySelector(href)){
-        e.preventDefault();
-        showHome(href);
-      }
+  if(homeView){
+    document.querySelectorAll('.main-nav a, .brand').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var href = a.getAttribute('href');
+        if(!href || href.charAt(0) !== '#') return;
+        if(href === '#home' || homeView.querySelector(href)){
+          e.preventDefault();
+          showHome(href);
+        }
+      });
     });
-  });
-
-  /* Rutas propias (/wild-impact, /wild-analytics): mismo router de vistas,
-     disparado también por la URL real y no solo por el hash. Se acepta
-     también /wild-lab (nombre anterior) por si el redirect de vercel.json
-     no llegó a aplicarse. */
-  var initialPath = window.location.pathname.replace(/\/index\.html$/, '/');
-  var isWildImpactPath = /(^|\/)wild-impact(\.html)?\/?$/.test(initialPath);
-  var isWildLabPath = /(^|\/)(wild-analytics|wild-lab)(\.html)?\/?$/.test(initialPath);
-
-  if(window.location.hash === '#wild-impact' || isWildImpactPath){
-    showWildImpact();
-  } else if(window.location.hash === '#wild-lab' || isWildLabPath){
-    showWildLab();
-  } else if(window.location.hash === '#la-manada'){
-    showLaManada();
   }
 
   /* ==================================================================
@@ -1167,5 +1090,24 @@
         });
     });
   }
+
+  /* ---- Arranque de cada página ---- */
+  if(wildImpactSection){ syncWiVideo(); }
+  if(wildLabSection){ syncWlVideo(); }
+  if(mobileQuery.addEventListener){
+    mobileQuery.addEventListener('change', function(){
+      if(wildImpactSection){ syncWiVideo(); }
+      if(wildLabSection){ syncWlVideo(); }
+    });
+  }
+  if(laManadaSection){
+    lmOpenModal();
+    lmUpdateHero();
+    lmUpdateScene();
+  }
+  if(homeView && window.location.hash && window.location.hash !== '#home'){
+    try{ if(homeView.querySelector(window.location.hash)){ showHome(window.location.hash); } }catch(err){}
+  }
+  if(!homeView){ refreshViewLayout(); }
 
 })();
